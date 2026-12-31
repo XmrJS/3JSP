@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js Studio Port v2.0"
+policy:
+  allow_implicit_invocation: false

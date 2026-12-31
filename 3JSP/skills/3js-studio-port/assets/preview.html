@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3JSPScene | Asset inspection</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14151b;color:#e5e6f4;font:14px system-ui, sans-serif}header{padding:18px 24px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #30313d}h1{font-size:19px;margin:0}small{color:#a8aabd}.mark{width:12px;height:12px;background:#a78bfa;border-radius:4px}main{display:grid;grid-template-columns: minmax(0,1fr) 300px;min-height:calc(100vh - 65px)}#viewport{min-height:420px;position:relative}canvas{display:block;width:100%;height:100%;touch-action:none}aside{padding:20px;background:#1a1b22;border-left:1px solid #30313d}label{display:block;margin:18px 0 7px;color:#c7c8d6}input,select,button{width:100%;background:#272934;color:inherit;border:1px solid #444557;border-radius:6px;padding:8px}input[type=range]{padding:0}button{cursor:pointer;background:#6551a8;border-color:#967aef}button:disabled,select:disabled,input:disabled{opacity:.5;cursor:default}#status{padding:14px;background:#22232b;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.hint{line-height:1.5;color:#a8aabd}#time{font-variant-numeric:tabular-nums}@media(max-width:780px){main{grid-template-columns:1fr}#viewport{height:60vh}aside{border-left:0}}
+</style></head><body><header><span class="mark"></span><h1>3JSPScene <small> / Asset inspection</small></h1></header>
+<main><div id="viewport" aria-label="Interactive 3D view"></div><aside><label for="file">Prepared glTF or GLB</label><input id="file" type="file" accept=".gltf,.glb"><p class="hint">Select the exact model.gltf from the 3JSPScene pack. Drag to orbit, scroll to zoom.</p>
+<div id="status" role="status">No asset loaded.</div><label for="clip">Animation</label><select id="clip" disabled></select><label for="scrub">Timeline <span id="time">0.00s</span></label><input id="scrub" type="range" min="0" max="1" step=".001" value="0" disabled>
+<label for="speed">Playback rate</label><select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select><p><button id="play" disabled>Play</button></p><p><button id="reset" disabled>Fit view</button></p><p class="hint">Visual inspection only. Studio geometry, timing, shader support and performance require separate verification.</p></aside></main>
+<script src="../references/knowledge-base/lab/vendor/three.js"></script><script>
+"use strict";
+const $=id=>document.getElementById(id),T=globalThis.THREE;
+let renderer;
+try { renderer=new T.WebGLRenderer({antialias:true}); } catch(e) { $("status").textContent="WebGL2 unavailable: "+e.message; throw e; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setClearColor(0x14151b);$("viewport").appendChild(renderer.domElement);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(42,1,.01,10000);
+scene.add(new T.AmbientLight(0xffffff,1.2));
+const key=new T.DirectionalLight(0xfff0df,2.4);key.position.set(6,9,7);scene.add(key);
+const fill=new T.DirectionalLight(0xc8d7ff,1.1);fill.position.set(-5,3,-4);scene.add(fill);
+let root=null,mixer=null,clips=[],action=null,playing=false,loadId=0;let center=new T.Vector3(),distance=5,yaw=.65,pitch=.35,last=performance.now();
+function frameCamera(){camera.position.set(center.x+distance*Math.cos(pitch)*Math.sin(yaw),center.y+distance*Math.sin(pitch),center.z+distance*Math.cos(pitch)*Math.cos(yaw));camera.lookAt(center);camera.near=Math.max(.001,distance/1000);camera.far=Math.max(100,distance*100);camera.updateProjectionMatrix();}
+function fit(){if(!root)return;root.updateMatrixWorld(true);const lo=new T.Vector3(Infinity,Infinity,Infinity),hi=new T.Vector3(-Infinity,-Infinity,-Infinity);let meshes=0,tris=0;
+ root.traverse(n=>{if(n.isMesh){meshes++;const g=n.geometry,a=g.attributes.position;tris+=(g.index?.count??a?.count??0)/3;g.computeBoundingBox();const b=g.boundingBox;if(!b)return;for(let i=0;i<8;i++){const p=new T.Vector3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(n.matrixWorld);lo.min(p);hi.max(p)}}});
+ if(!meshes||!Number.isFinite(lo.x))throw Error("No renderable geometry");center.copy(lo).add(hi).multiplyScalar(.5);distance=Math.max(.25,hi.clone().sub(lo).length()*1.5);frameCamera();return {meshes,tris};}
+function release(node){const gs=new Set(),ms=new Set(),ts=new Set();node.traverse(n=>{if(n.geometry)gs.add(n.geometry);for(const m of (Array.isArray(n.material)?n.material:[n.material]))if(m){ms.add(m);for(const v of Object.values(m))if(v?.isTexture)ts.add(v)}});for(const x of gs)x.dispose();for(const x of ms)x.dispose();for(const x of ts)x.dispose();}
+function choose(){if(!mixer||!clips.length)return;mixer.stopAllAction();action=mixer.clipAction(clips[+$("clip").value]);action.reset().play();action.paused=true;playing=false;$("play").textContent="Play";$("scrub").max=String(action.getClip().duration);$("scrub").value="0";$("time").textContent="0.00s";mixer.update(0);}
+async function loadAsset(blob,name){const id=++loadId;$("status").textContent="Loading…";try{
+ const bytes=await blob.arrayBuffer();const input=name.toLowerCase().endsWith(".gltf")?new TextDecoder().decode(bytes):bytes;
+ let d;if(typeof input==="string"){d=JSON.parse(input);}else{const v=new DataView(bytes);if(v.byteLength<20||v.getUint32(0,true)!==0x46546c67||v.getUint32(4,true)!==2||v.getUint32(16,true)!==0x4e4f534a)throw Error("Invalid GLB");const size=v.getUint32(12,true);if(size>v.byteLength-20)throw Error("Truncated GLB JSON");d=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,size)));}
+ for(const b of d.buffers||[])if((typeof input==="string"||b.uri)&&!b.uri?.startsWith("data:"))throw Error("Only self-contained glTF is permitted");for(const i of d.images||[])if(i.uri&&!i.uri.startsWith("data:"))throw Error("External image not permitted");
+ const parsed=await new T.GLTFLoader().parseAsync(input,"");if(id!==loadId){release(parsed.scene);return}
+ if(root){mixer?.stopAllAction();scene.remove(root);release(root)}root=parsed.scene;scene.add(root);clips=parsed.animations||[];mixer=new T.AnimationMixer(root);action=null;playing=false;
+ const info=fit();$("status").textContent=name+"\n"+info.meshes+" meshes · "+info.tris+" triangles\n"+clips.length+" animation clips";
+ $("clip").replaceChildren();clips.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=c.name||"Clip "+(i+1);$("clip").appendChild(o)});
+ $("clip").disabled=$("scrub").disabled=$("play").disabled=!clips.length;$("reset").disabled=false;if(clips.length)choose();else{$("time").textContent="0.00s";$("play").textContent="Play"} return info;
+ }catch(e){if(id===loadId)$("status").textContent="Import failed: "+e.message;throw e;}}
+$("file").onchange=()=>{const f=$("file").files[0];if(f)loadAsset(f,f.name).catch(()=>{})};$("clip").onchange=choose;
+$("scrub").oninput=()=>{if(action){playing=false;action.paused=true;$("play").textContent="Play";action.time=+$("scrub").value;mixer.update(0);$("time").textContent=action.time.toFixed(2)+"s"}};
+$("play").onclick=()=>{if(action){playing=!playing;action.paused=!playing;$("play").textContent=playing?"Pause":"Play";}};$("reset").onclick=()=>{yaw=.65;pitch=.35;fit()};
+let drag=null;const canvas=renderer.domElement;
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.008;pitch=Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];frameCamera()};canvas.onpointerup=canvas.onpointercancel=()=>{drag=null};canvas.addEventListener("wheel",e=>{e.preventDefault();distance=Math.max(.02,Math.min(1e6,distance*Math.exp(e.deltaY*.001)));frameCamera()},{passive:false});
+new ResizeObserver(()=>{const w=$("viewport").clientWidth,h=$("viewport").clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}}).observe($("viewport"));
+frameCamera();function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(playing&&action){mixer.update(dt*+$("speed").value);$("scrub").value=String(action.time);$("time").textContent=action.time.toFixed(2)+"s"}renderer.render(scene,camera);requestAnimationFrame(tick)}requestAnimationFrame(tick);
+</script></body></html>
