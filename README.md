@@ -15,12 +15,14 @@ Instead of visually recreating the model in Studio, 3JSP transfers the actual ge
 - results come from a single static model test.
 - **Visual appearance may differ due to Roblox's rendering and material system**
 
-# Requirements
+# Requirements & Recommendations
 - Codex with support for custom skills
 - Roblox Studio and an authorized Studio MCP connection or native importer
 - A browser supporting HTML and WebGL2 (Chrome, Edge, or similar)
 - Python 3 for the mesh preparation tools
 - Node.js 20+ for the included reference lab and animation tools
+
+the skill is Recommended to be used with efforts **Medium-Max and Persistent**, although Low and Ultra are not excluded or banned
 
 # How to use
 1. Download this repository and copy both folders from `skills/` into your Codex skills directory (usually `~/.codex/skills/`).
