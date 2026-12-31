@@ -27,7 +27,7 @@ This skill is made primarily for 3D, 2D and other model types, but the option to
 the skill is Recommended to be used with efforts **Medium-Max and Persistent**, although Low and Ultra are not excluded or banned
 
 # How to use
-1. Download this repository and copy both folders from `skills/` into your Codex skills directory (usually `~/.codex/skills/`).
+1. Download this repository and copy both folders from `3JSP/skills/` into your project's .agents/skills/ directory, or `~/.codex/skills/` for personal use
 2. Open a fresh Codex chat and activate `$3js-authoring`.
 3. Describe the model or animation you want. Codex creates it in Three.js and showcases it in your browser.
 4. Review and approve the result when you are satisfied with its quality.
