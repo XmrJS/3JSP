@@ -18,7 +18,8 @@ Instead of visually recreating the model in Studio, 3JSP transfers the actual ge
 4. Review and approve the result when you are satisfied with its quality.
 5. Activate `$3js-studio-port` and ask Codex to port the approved asset into your connected Roblox Studio place.
 6. Test the imported model or animation in Studio before using it in a game.
-Always use it n this sequence: first is Three.js Authoring, second is Three.js Studio Port
+
+Always use it in this sequence: first is Three.js Authoring, second is Three.js Studio Port
 
 # Included skills
 - Three.js Authoring — original creation, detailing, reference accuracy and visual review.
