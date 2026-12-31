@@ -4,6 +4,16 @@
 
 Instead of visually recreating the model in Studio, 3JSP transfers the actual geometry and animation data. Its SplitLoading system divides large meshes into smaller pieces while preserving their shape and alignment.
 
+# Test statistics & Transfer accuracy
+
+**100% triangle-count preservation (tested with 1.18M triangles)**
+**99.999887% placement accuracy (maximum center error of 0.00001894 studs, normalized to model lenghts)**
+**100% texture retention by count**
+
+results come from a single static model test.
+
+**Visual appearance may differ due to Roblox's rendering and material system**
+
 # Requirements
 - Codex with support for custom skills
 - Roblox Studio and an authorized Studio MCP connection or native importer
@@ -29,3 +39,6 @@ The repository also includes a knowledge base, sample assets, offline comparison
 
 Note: Geometry preservation and visual parity are not the same. Roblox's rendering, material support, animation playback and performance must be verified for each asset.
 Technical documentation · Test results · Three.js license
+
+# IMPORTANT
+this skill only allows your AI agent to recreate almost any Three.js creation in roblox studio, but it **does not** guarantee quality, the quality of the finished product is based on what was made, not based on how it was ported into studio, so it can recreate a very complex model in studio, but wether it can create amazing models from 0 depends on the model, reasoning effort and your setup
