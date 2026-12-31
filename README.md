@@ -4,7 +4,7 @@
 
 Instead of visually recreating the model in Studio, 3JSP transfers the actual geometry and animation data. Its SplitLoading system divides large meshes into smaller pieces while preserving their shape and alignment.
 
-This skill is made primarily for 3D, 2D and other models, but the option to port animations also exists
+This skill is made primarily for 3D, 2D and other model types, but the option to port animations also exists
 
 # Test statistics & Transfer accuracy
 
