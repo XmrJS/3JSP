@@ -41,5 +41,5 @@ The repository also includes a knowledge base, sample assets, offline comparison
 Note: Geometry preservation and visual parity are not the same. Roblox's rendering, material support, animation playback and performance must be verified for each asset.
 Technical documentation · Test results · Three.js license
 
-# IMPORTANT
+# ❗IMPORTANT❗
 this skill only allows your AI agent to recreate almost any Three.js creation in roblox studio, but it **does not** guarantee quality, the quality of the finished product is based on what was made, not based on how it was ported into studio, so it can recreate a very complex model in studio, but wether it can create amazing models from 0 depends on the model, reasoning effort and your setup
