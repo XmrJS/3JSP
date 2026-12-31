@@ -7,7 +7,9 @@ Instead of visually recreating the model in Studio, 3JSP transfers the actual ge
 # Test statistics & Transfer accuracy
 
 **100% triangle-count preservation (tested with 1.18M triangles)**
+
 **99.999887% placement accuracy (maximum center error of 0.00001894 studs, normalized to model lenghts)**
+
 **100% texture retention by count**
 
 results come from a single static model test.
