@@ -1,6 +1,6 @@
 # 3JSP — Three.js Roblox Studio Port
 
-3JSP is a pair of Codex skills for Roblox Studio development. It lets Codex create detailed 3D models and animations in Three.js, showcase them in a browser, and then transfer the approved assets into Roblox Studio.
+3JSP is a pair of ***Codex*** skills for Roblox Studio development. It lets Codex create detailed 3D models and animations in Three.js, showcase them in a browser, and then transfer the approved assets into Roblox Studio.
 
 Instead of visually recreating the model in Studio, 3JSP transfers the actual geometry and animation data. Its SplitLoading system divides large meshes into smaller pieces while preserving their shape and alignment.
 
