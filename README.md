@@ -12,12 +12,13 @@ Instead of visually recreating the model in Studio, 3JSP transfers the actual ge
 - Node.js 20+ for the included reference lab and animation tools
 
 # How to use
-- Download this repository and copy both folders from `skills/` into your Codex skills directory (usually `~/.codex/skills/`).
-- Open a fresh Codex chat and activate `$3js-authoring`.
-- Describe the model or animation you want. Codex creates it in Three.js and showcases it in your browser.
-- Review and approve the result when you are satisfied with its quality.
-- Activate `$3js-studio-port` and ask Codex to port the approved asset into your connected Roblox Studio place.
-- Test the imported model or animation in Studio before using it in a game.
+1. Download this repository and copy both folders from `skills/` into your Codex skills directory (usually `~/.codex/skills/`).
+2. Open a fresh Codex chat and activate `$3js-authoring`.
+3. Describe the model or animation you want. Codex creates it in Three.js and showcases it in your browser.
+4. Review and approve the result when you are satisfied with its quality.
+5. Activate `$3js-studio-port` and ask Codex to port the approved asset into your connected Roblox Studio place.
+6. Test the imported model or animation in Studio before using it in a game.
+Always use it n this sequence: first is Three.js Authoring, second is Three.js Studio Port
 
 # Included skills
 - Three.js Authoring — original creation, detailing, reference accuracy and visual review.
