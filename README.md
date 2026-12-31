@@ -12,6 +12,7 @@ Instead of visually recreating the model in Studio, 3JSP transfers the actual ge
 
 **100% texture retention by count**
 
+
 results come from a single static model test.
 
 **Visual appearance may differ due to Roblox's rendering and material system**
